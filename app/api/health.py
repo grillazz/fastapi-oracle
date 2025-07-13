@@ -1,15 +1,15 @@
-from typing import Annotated
+from oracledb.pool import AsyncConnectionPool
+from fastapi import APIRouter, status, Depends
 
-import oracledb
-from fastapi import APIRouter, status, Request
+from app.services.oracle import OracleDatabaseService, get_oracle_pool
 
 router = APIRouter()
 
 
 @router.get("/oracle", status_code=status.HTTP_200_OK)
-async def oracle_check(request: Request):
-    async with request.app.oracle_pool.acquire() as connection:
-        with connection.cursor() as cursor:
+async def oracle_check(pool: AsyncConnectionPool = Depends(get_oracle_pool)):
+    async with OracleDatabaseService.get_connection(pool) as connection:
+        async with connection.cursor() as cursor:
             await cursor.execute("select user from dual")
             results = {}
             async for result in cursor:
