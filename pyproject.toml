@@ -6,6 +6,7 @@ authors = ["grillazz <the@grillazz.com>"]
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "attrs>=25.3.0",
     "fastapi>=0.116.1",
     "httptools>=0.6.4",
     "oracledb>=3.2.0",

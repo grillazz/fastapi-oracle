@@ -2,20 +2,19 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from app.api.health import router as health_router
+from app.services.oracle import OracleDatabaseService
 
+oracle_service = OracleDatabaseService()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Startup
+    app.oracle_pool = await oracle_service.create_pool()
     try:
-        # app.postgres_pool = await asyncpg.create_pool(
-        #     dsn=postgres_dsn,
-        #     min_size=5,
-        #     max_size=20,
-        # )
         yield
     finally:
-        pass
-        # await app.postgres_pool.close()
+        # Shutdown
+        await app.oracle_pool.close(force=True)
 
 def create_app() -> FastAPI:
     app = FastAPI(
