@@ -3,8 +3,8 @@ import oracledb
 
 
 async def main():
-    async with oracledb.connect_async(user="grillazz", password="oracle",
-                                      dsn="localhost/pdbfastapi") as connection:
+    async with oracledb.connect_async(user="sys", password="oracle",
+                                      dsn="localhost/XE") as connection:
         print(f"Connected to Oracle Database: {connection.dsn}")
         with connection.cursor() as cursor:
             print(f"Executing SQL statement: {cursor.statement}")

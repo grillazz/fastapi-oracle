@@ -1,17 +1,15 @@
-[tool.poetry]
+[project]
 name = "fastapi-spark-oracle"
-version = "0.1.0"
+version = "0.2.0"
 description = ""
 authors = ["grillazz <the@grillazz.com>"]
 readme = "README.md"
+requires-python = ">=3.13"
 
-[tool.poetry.dependencies]
-python = "^3.12"
-oracledb = "^2.4.1"
+[dependencies]
+oracledb = "^3.2.0"
 
-[tool.poetry.group.dev.dependencies]
-ipython = "^8.28.0"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[tool.uv]
+dev-dependencies = [
+    "ipython>=8.28.13",
+]
