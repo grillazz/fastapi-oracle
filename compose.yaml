@@ -1,4 +1,23 @@
 services:
+  api_gateway:
+    container_name: api_gateway_app
+    network_mode: host
+    build: .
+    environment:
+      - PYTHONPATH=/pytia
+    command: bash -c "
+      uvicorn app.main:app
+      --host 0.0.0.0 --port 8080
+      --lifespan=on --use-colors --loop uvloop --http httptools
+      --reload --log-level debug
+      "
+    volumes:
+      - ./app:/pytia/app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - oracle
+
   oracle:
     image: container-registry.oracle.com/database/express:latest
     environment:

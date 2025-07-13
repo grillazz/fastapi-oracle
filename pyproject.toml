@@ -6,7 +6,11 @@ authors = ["grillazz <the@grillazz.com>"]
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "fastapi>=0.116.1",
+    "httptools>=0.6.4",
     "oracledb>=3.2.0",
+    "uvicorn>=0.35.0",
+    "uvloop>=0.21.0",
 ]
 
 [tool.uv]
