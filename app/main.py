@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from app.api.health import router as health_router
+from app.api.template import router as template_router
 from app.services.oracle import OracleDatabaseService
 
 oracle_service = OracleDatabaseService()
@@ -23,6 +24,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
     app.include_router(health_router, prefix="/v1/public/health", tags=["Health, Public"])
+    app.include_router(template_router, prefix="/v1/public/template", tags=["Template, Public"])
 
     return app
 
