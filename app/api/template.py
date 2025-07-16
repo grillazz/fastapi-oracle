@@ -27,27 +27,9 @@ async def bulk_insert_oracle(
         pool: AsyncConnectionPool = Depends(get_oracle_pool)
 ):
     try:
-        async with OracleDatabaseService.get_connection(pool) as connection:
-            async with connection.cursor() as cursor:
-                # Prepare data for bulk insert
-                data =   [{"col_1": _record.col_1, "col_2": _record.col_2.__dict__} for _record in payload]
-
-                # Use executemany for optimal bulk insert performance
-                insert_sql = "INSERT INTO adolf (col_1, col_2) VALUES (:col_1, :col_2)"
-
-                cursor.setinputsizes(col_1=oracledb.DB_TYPE_VARCHAR, col_2=oracledb.DB_TYPE_JSON)
-
-                await cursor.executemany(insert_sql, data, batcherrors=True)
-
-                # Commit the transaction
-                await connection.commit()
-
-                return {
-                    "status": "success",
-                    "records_inserted": len(payload),
-                    "rows_affected": cursor.rowcount
-                }
-
+        return await OracleDatabaseService.bulk_insert_records(pool, payload)
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
