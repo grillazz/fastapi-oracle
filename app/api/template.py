@@ -10,26 +10,22 @@ class OracleRecord(BaseModel):
     col_2: str
 
 
-class BulkInsertRequest(BaseModel):
-    records: List[OracleRecord] = Field(..., min_items=1, max_items=1000)
-
-
 router = APIRouter()
 
 
 @router.post("/oracle/bulk-insert", status_code=status.HTTP_201_CREATED)
 async def bulk_insert_oracle(
-        request: BulkInsertRequest,
+        payload: list[OracleRecord],
         pool: AsyncConnectionPool = Depends(get_oracle_pool)
 ):
     try:
         async with OracleDatabaseService.get_connection(pool) as connection:
             async with connection.cursor() as cursor:
                 # Prepare data for bulk insert
-                data = [(record.col_1, record.col_2) for record in request.records]
+                data =   [_record.__dict__ for _record in payload]
 
                 # Use executemany for optimal bulk insert performance
-                insert_sql = "INSERT INTO adolf (col_1, col_2) VALUES (:1, :2)"
+                insert_sql = "INSERT INTO adolf (col_1, col_2) VALUES (:col_1, :col_2)"
                 await cursor.executemany(insert_sql, data)
 
                 # Commit the transaction
@@ -37,7 +33,7 @@ async def bulk_insert_oracle(
 
                 return {
                     "status": "success",
-                    "records_inserted": len(request.records),
+                    "records_inserted": len(payload),
                     "rows_affected": cursor.rowcount
                 }
 
