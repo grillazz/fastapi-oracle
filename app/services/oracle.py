@@ -27,12 +27,11 @@ class OracleDatabaseService:
     pool_instance: Optional[AsyncConnectionPool] = field(default=None, init=False)
     user: str = field(default="system")
     password: str = field(default="oracle")
-    host: str = field(default="localhost")
+    host: str = field(default="oracle")
     port: int = field(default=1521)
     service_name: str = field(default="XE")
     min_connections: int = field(default=5)
-    max_connections: int = field(default=20)
-    increment: int = field(default=1)
+    max_connections: int = field(default=5)
 
     async def create_pool(self) -> AsyncConnectionPool:
         """Create and return an async connection pool."""
@@ -49,7 +48,6 @@ class OracleDatabaseService:
                 service_name=self.service_name,
                 min=self.min_connections,
                 max=self.max_connections,
-                increment=self.increment,
             )
             return self.pool_instance
         except DatabaseError as e:

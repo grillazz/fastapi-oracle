@@ -16,7 +16,7 @@ async def oracle_check(pool: AsyncConnectionPool = Depends(get_oracle_pool)):
                 results["user"] = result[0]
             return {
                 "connection": str(type(connection)),
-                "cursor":str(type(cursor)),
+                "cursor": str(type(cursor)),
                 "status": "connected",
                 "database_user": results,
                 "dsn": connection.dsn,
