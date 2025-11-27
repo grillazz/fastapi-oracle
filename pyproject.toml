@@ -1,17 +1,18 @@
 [project]
-name = "fastapi-spark-oracle"
-version = "0.2.0"
+name = "fastapi-oracle"
+version = "0.3.0"
 description = ""
-authors = ["grillazz <the@grillazz.com>"]
+authors = ["grillazz <jakub.miazek.py@gmail.com>"]
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = "==3.14.0"
 dependencies = [
-    "attrs>=25.3.0",
-    "fastapi>=0.116.1",
-    "httptools>=0.6.4",
-    "oracledb>=3.2.0",
-    "uvicorn>=0.35.0",
-    "uvloop>=0.21.0",
+    "attrs==25.4.0",
+    "fastapi[all]==0.122.0",
+    "oracledb==3.4.1",
+    "uvloop==0.22.1",
+    "granian==2.6.0",
+    "cryptography==46.0.3",
+    "pydantic==2.12.5"
 ]
 
 [tool.uv]
