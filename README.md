@@ -19,3 +19,6 @@ CREATE TABLE adolf (
 );
 SELECT col_1, JSON_SERIALIZE(col_2) FROM adolf;
 ```
+
+
+(fastapi-oracle) waco@Mac app % python perf.py --concurrency 10 --requests 10000 --batch-size 50
