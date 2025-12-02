@@ -1,6 +1,7 @@
 from oracledb.pool import AsyncConnectionPool
-from fastapi import APIRouter, status, Depends
+from fastapi import APIRouter, status, Depends, HTTPException
 
+from app.api.template import OracleRecord
 from app.services.oracle import OracleDatabaseService, get_oracle_pool
 
 router = APIRouter()
@@ -27,3 +28,15 @@ async def oracle_check(pool: AsyncConnectionPool = Depends(get_oracle_pool)):
                 "is_healthy": connection.is_healthy,
                 "autocommit": connection.autocommit,
             }
+
+
+@router.post("/create-table/{table_name}", status_code=status.HTTP_201_CREATED)
+async def create_table_endpoint(table_name: str, pool: AsyncConnectionPool = Depends(get_oracle_pool)):
+    """
+    Creates a table in the Oracle database based on the OracleRecord model.
+    """
+    try:
+        result = await OracleDatabaseService.create_table(pool, table_name, OracleRecord)
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))

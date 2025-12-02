@@ -1,5 +1,4 @@
 import logging
-from typing import Optional
 from contextlib import asynccontextmanager
 from fastapi import Request, HTTPException, Depends
 from starlette import status
@@ -8,6 +7,7 @@ from oracledb import create_pool_async, DatabaseError
 from oracledb.pool import AsyncConnectionPool
 from pydantic import BaseModel, Field
 import oracledb
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -25,13 +25,13 @@ class OracleRecord(BaseModel):
 @define
 class OracleDatabaseService:
     pool_instance: Optional[AsyncConnectionPool] = field(default=None, init=False)
-    user: str = field(default="system")
-    password: str = field(default="oracle")
+    user: str = field(default="pytia")
+    password: str = field(default="pass")
     host: str = field(default="oracle")
     port: int = field(default=1521)
     service_name: str = field(default="XE")
-    min_connections: int = field(default=5)
-    max_connections: int = field(default=5)
+    min_connections: int = field(default=10)
+    max_connections: int = field(default=10)
 
     async def create_pool(self) -> AsyncConnectionPool:
         """Create and return an async connection pool."""
@@ -116,7 +116,7 @@ class OracleDatabaseService:
 
     @staticmethod
     async def bulk_insert_records(pool: AsyncConnectionPool, records: list[OracleRecord],
-                                  table_name: str = "adolf") -> dict:
+                                  table_name: str = "ADOLF") -> dict:
         """Perform bulk insert operation with error handling."""
         async with OracleDatabaseService.get_connection(pool) as connection:
             async with connection.cursor() as cursor:
@@ -125,7 +125,6 @@ class OracleDatabaseService:
 
                 await OracleDatabaseService.execute_bulk_insert(cursor, insert_sql, data)
                 return await OracleDatabaseService.handle_batch_errors(cursor, connection, len(records))
-
 
 
 def get_oracle_pool(request: Request) -> AsyncConnectionPool:

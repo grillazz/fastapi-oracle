@@ -29,3 +29,6 @@ def create_app() -> FastAPI:
     return app
 
 app = create_app()
+
+
+# TODO: with httpx and polyfacotry add simple locust a like solution to test performance of oracle queries sending json data
